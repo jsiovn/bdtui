@@ -619,6 +619,14 @@ export async function run(cwd) {
 
   async function copyToClipboard(text, { okMsg, busyMsg } = {}) {
     setStatus(busyMsg || `Copying…`);
+    // OSC 52 asks the terminal itself to set the clipboard, so a copy made over
+    // SSH (or through a multiplexer such as herdr/tmux) lands on the machine the
+    // user sits at. clip/pbcopy/xclip would write the remote host's clipboard.
+    screen.program._twrite(`\x1b]52;c;${Buffer.from(text, 'utf8').toString('base64')}\x07`);
+    if (process.env.SSH_CONNECTION || process.env.SSH_TTY || process.env.SSH_CLIENT) {
+      setStatus(`${okMsg || 'Copied'} (OSC 52)`, false, true);
+      return;
+    }
     const write = (cmd, args) => new Promise((resolve, reject) => {
       let settled = false;
       const finish = (err) => { if (!settled) { settled = true; err ? reject(err) : resolve(); } };
