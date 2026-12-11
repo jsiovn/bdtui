@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-11
+
+First stable release. The code is the same as 0.11.4; only the version number changes.
+
+0.11.4 was unpublished from npm shortly after its release, so if you are upgrading from 0.11.3 this version also brings its fix: `y` and `w` now reach your local clipboard when bdtui runs over SSH (OSC 52).
+
 ## [0.11.4] - 2026-12-03
 
 ### Fixed
