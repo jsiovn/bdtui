@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.11.4] - 2026-12-03
+
+### Fixed
+
+- `y` (yank bead ID) and `w` (copy workflow command) now reach your clipboard when bdtui runs over SSH. They piped the text to the remote host's `clip`/`pbcopy`/`xclip`, so it landed on the clipboard of the machine bdtui ran on (on Windows, one no desktop could even read) and nothing pasted locally. bdtui now always sends an OSC 52 escape, which asks the terminal itself to set the clipboard and passes through SSH, tmux and herdr; over SSH (`SSH_CONNECTION`, `SSH_TTY` or `SSH_CLIENT` set) it skips the local helpers and the status reads `… (OSC 52)`.
+
 ## [0.11.3] - 2026-11-23
 
 ### Fixed

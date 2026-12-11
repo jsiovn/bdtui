@@ -9,11 +9,12 @@ Fast blessed-based terminal UI for the [`bd`](https://github.com/gastownhall/bea
 - Node ≥ 20
 - `bd` installed and on `$PATH`
 - A project with a `.beads/` database (created by `bd init`)
-- (Optional) A clipboard helper for the `y` yank key:
+- (Optional) A clipboard helper for the `y` and `w` copy keys:
   - Linux/Wayland: `wl-clipboard` (`sudo apt install wl-clipboard`)
   - Linux/X11: `xclip` (`sudo apt install xclip`) or `xsel`
   - macOS: `pbcopy` (preinstalled)
   - Windows: `clip.exe` (preinstalled on Windows 10/11)
+  - Over SSH no helper is used: bdtui sends an OSC 52 escape and your local terminal sets the clipboard (it must allow OSC 52; tmux needs `set -g set-clipboard on`)
 
 ## Install
 
