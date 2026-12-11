@@ -59,7 +59,7 @@ Strict one-way layering — data → state → views, wired together by `app.js`
 
 - ESM only (`"type": "module"`), top-level `await` in `app.js`/`bin`.
 - Keep `README.md` (keybindings table), `src/keys.js` (`HELP_TEXT`), and the actual `app.js` bindings in sync when changing keys.
-- Version is bumped in the feature commit; `npm publish` is a separate later step. Land changes via a feature branch + PR into `master`, not direct pushes. `CHANGELOG.md` tracks releases.
+- Version is bumped in the feature commit; `npm publish` is a separate later step. Land changes via a feature branch + PR into `master`, not direct pushes. `CHANGELOG.md` tracks releases: on merge, `.github/workflows/release.yml` creates the tag `v<version>` and the GitHub release from the version's `## [x.y.z]` section (it fails without one). It never publishes to npm.
 
 ## Project conventions
 
